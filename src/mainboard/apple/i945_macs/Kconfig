@@ -38,6 +38,10 @@ config BOARD_APPLE_IMAC52
 config BOARD_APPLE_ATV1
 	bool
 	select BOARD_APPLE_I945_MACS_COMMON
+	# The vendor firmware leaves a locked ICH7 opcode menu without a
+	# fast-read (0x0b) entry.  The AAI menu used for some SST parts lacks
+	# it as well, so use the plain read opcode that both menus contain.
+	select SPI_FLASH_NO_FAST_READ
 
 # The ATV1 firmware leaves the ICH7 GPIO block at 0x500 and the PM block
 # at 0x400.  Preserve both windows: the GPIO block is the handshake to the
