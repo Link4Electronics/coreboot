@@ -52,6 +52,13 @@ config SOUTHBRIDGE_INTEL_I82801GX_GPIOBASE
 config SOUTHBRIDGE_INTEL_I82801GX_PMBASE
 	default 0x400 if BOARD_APPLE_ATV1
 
+# Boot order for the ATV1: USB mass storage first, then the IDE DVD drive,
+# then the IDE hard disk.  The paths are SeaBIOS Open Firmware device paths;
+# '*' is a glob and unmatched devices retain SeaBIOS' default priority.
+config SEABIOS_BOOTORDER_FILE
+	string
+	default "$(top)/src/mainboard/apple/i945_macs/variants/atv1/bootorder" if BOARD_APPLE_ATV1
+
 if BOARD_APPLE_I945_MACS_COMMON
 
 config MAINBOARD_DIR
