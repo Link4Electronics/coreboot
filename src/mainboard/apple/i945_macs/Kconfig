@@ -92,6 +92,14 @@ config MAINBOARD_FAMILY
 
 endif
 
+if BOARD_APPLE_ATV1
+
+config VGA_BIOS_ID
+	string
+	default "10de,01d7"
+
+endif
+
 if BOARD_APPLE_IMAC41
 
 config VGA_BIOS_ID
