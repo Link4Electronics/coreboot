@@ -46,7 +46,11 @@ chip northbridge/intel/i945
 				subsystemid 0x10ec 0x0885
 			end
 
-			device pci 1c.0 off end
+			# mPCIe x1 slot (RP01 in the vendor DSDT).  The stock
+			# board carries the BCM94321 WiFi card here; the same
+			# port is what an NVMe card behind an mPCIe adapter
+			# needs.
+			device pci 1c.0 on end
 			device pci 1c.1 off end
 			device pci 1d.1 off end
 			device pci 1d.2 off end
